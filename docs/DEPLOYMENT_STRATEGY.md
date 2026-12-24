@@ -5,7 +5,7 @@
 ## Current pipeline
 
 1. Changes enter `main` through a pull request. The repository ruleset requires the `validate` status and linear history.
-2. GitHub Actions runs website and Android workstreams as independent CI jobs when their source exists. Website checks include dependency installation, lint, typecheck, static export, Playwright, and axe scans. Android checks include unit tests, lint, debug APK assembly, and API 35 emulator instrumentation.
+2. On pull requests, GitHub Actions validates each changed workstream: website changes run dependency installation, lint, typecheck, static export, Playwright, and axe scans; Android changes run unit tests, lint, debug APK assembly, and API 35 emulator instrumentation. Pushes to `main` validate both workstreams before deployment.
 3. Only successful CI on `main` triggers the GitHub Pages deployment workflow. It rebuilds the static export from the validated commit, uploads a Pages artifact, and deploys it to the `github-pages` environment.
 4. The deployed website is verified at [annaa74.github.io/Awaaz](https://annaa74.github.io/Awaaz/).
 

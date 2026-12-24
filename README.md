@@ -86,7 +86,7 @@ cd android
 
 The Android app should own permissions, contact data, confirmation, and native actions. A backend should be added only when a concrete remote capability requires it. No database, account system, or cloud audio storage is currently in use.
 
-GitHub Actions runs website and Android validation as independent jobs. The production branch is `main`; website deployment runs only from `main`. Android app distribution is not configured. See [deployment strategy](docs/DEPLOYMENT_STRATEGY.md) and [operational runbook](docs/OPERATIONAL_RUNBOOK.md).
+GitHub Actions validates the workstreams changed in a pull request; pushes to production `main` validate both website and Android before Pages deployment. Android app distribution is not configured. See [deployment strategy](docs/DEPLOYMENT_STRATEGY.md) and [operational runbook](docs/OPERATIONAL_RUNBOOK.md).
 
 ## Security and privacy
 
