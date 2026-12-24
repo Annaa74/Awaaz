@@ -6,6 +6,10 @@
 
 The Android app currently starts speech recognition only after an in-app foreground tap. It has no `VoiceInteractionService`, hotword model, foreground microphone service, default-assistant onboarding, or wake-word detector. Its ordinary `SpeechRecognizer` is a short, user-initiated request; Android explicitly says the default implementation is likely to stream audio remotely and is not intended for continuous recognition due to battery and bandwidth.
 
+## Intended voice-first interaction
+
+The target is a two-part, hands-free interaction: the user says **“Hey Awaaz”** to invoke the assistant, then says a task such as **“Call Prateek.”** The wake phrase should open an explicit listening session for the task; the task still goes through speech recognition, transcript/intent handling, local contact resolution, and the call flow. The current prototype requires the user to tap Start and has no wake-word stage, so this target is **planned, not implemented or tested**. For the current call-flow contract, Awaaz requires confirmation and opens the correct number with `ACTION_DIAL`; it does not place a call silently or claim the call was completed.
+
 ## Platform options
 
 | Option | What Android provides | Constraints / feasibility |
