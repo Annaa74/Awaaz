@@ -56,6 +56,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         stopRecognition?.invoke()
+        stopRecognition = null
         super.onStop()
     }
 }
@@ -140,6 +141,7 @@ private fun AwaazApp(onRecognitionStopBound: ((() -> Unit) -> Unit)) {
                             OutlinedButton(onClick = {
                                 speechClient?.cancel()
                                 speechClient = null
+                                onRecognitionStopBound {}
                                 state = reduceSessionState(state, AssistantSessionEvent.CaptureStopped)
                             }) { Text("Cancel voice input") }
                         } else {
@@ -235,10 +237,12 @@ private fun startVoiceRecognition(
         onTranscript = { transcript ->
             onTranscript(transcript)
             onState(reduceSessionState(AssistantSessionState.Processing, AssistantSessionEvent.Notice("Speech recognized. Review the text, then choose Understand call request.")))
+            onStopBound {}
             setClient(null)
         },
         onFailure = { message ->
             onState(reduceSessionState(AssistantSessionState.Idle, AssistantSessionEvent.Failed(message)))
+            onStopBound {}
             setClient(null)
         },
     )
@@ -249,6 +253,7 @@ private fun startVoiceRecognition(
             client.cancel()
             onStopTts()
             onState(reduceSessionState(AssistantSessionState.Listening, AssistantSessionEvent.CaptureStopped))
+            onStopBound {}
         }
     } else {
         setClient(null)
