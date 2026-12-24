@@ -126,11 +126,12 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: |
-            cd android && ./gradlew --no-daemon connectedDebugAndroidTest
             mkdir -p android/evaluation/demo
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             adb shell am start -W -n com.awaaz.assistant/.MainActivity
             sleep 2
             adb exec-out screencap -p > android/evaluation/demo/android-emulator-idle.png
+            cd android && ./gradlew --no-daemon connectedDebugAndroidTest
 
       - name: Upload Android test reports
         if: ${{ always() }}
