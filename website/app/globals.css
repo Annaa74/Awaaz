@@ -1,16 +1,18 @@
 @import 'tailwindcss';
 
 :root {
-  --paper: #fbf9f4;
-  --cream: #f3efe5;
+  --paper: #FFF9F1;
+  --cream: #F3EDE3;
   --ink: #1d2929;
   --muted: #4f5e5c;
   --line: #e2e0d8;
-  --blue: #5f8492;
-  --blue-dark: #315b68;
-  --blue-soft: #e8f0ef;
-  --orange: #df875d;
-  --orange-soft: #f5e6db;
+  --blue: #8DB6D9;
+  --blue-ink: #42657B;
+  --blue-dark: #315B68;
+  --blue-soft: #EAF2F7;
+  --orange: #F28B45;
+  --orange-ink: #9A4E1F;
+  --orange-soft: #FFF0E5;
   --green: #52745e;
   --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   --sans: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
@@ -28,7 +30,7 @@ button { font: inherit; }
 .skip-link:focus { transform: translateY(0); }
 
 /* Header and footer */
-.site-header { position: sticky; z-index: 30; top: 0; background: rgb(251 249 244 / 92%); border-bottom: 1px solid rgb(226 224 216 / 75%); backdrop-filter: blur(14px); }
+.site-header { position: sticky; z-index: 30; top: 0; background: rgb(255 249 241 / 92%); border-bottom: 1px solid rgb(226 224 216 / 75%); backdrop-filter: blur(14px); }
 .header-inner { height: 78px; width: min(1280px, calc(100% - 64px)); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand-link { display: inline-flex; color: var(--blue-dark); }
 .brand { display: inline-flex; align-items: center; gap: 9px; }
@@ -62,7 +64,7 @@ button { font: inherit; }
 .eyebrow > span { width: 20px; height: 1px; background: var(--orange); }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2 { font-weight: 500; letter-spacing: -.045em; }
-h1 em, h2 em { color: var(--blue); font-family: var(--serif); font-weight: 400; }
+h1 em, h2 em { color: var(--blue-ink); font-family: var(--serif); font-weight: 400; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 15px; min-height: 48px; padding: 0 19px; border-radius: 3px; font-size: 12px; font-weight: 650; transition: transform .2s, background .2s; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { background: var(--blue-dark); color: #fff; }

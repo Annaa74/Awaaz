@@ -33,6 +33,11 @@ test('Call Betu concept advances and never claims to make a call', async ({ page
   await expect(page.getByText(/does not access your microphone or contacts and cannot place a call/)).toBeVisible();
 });
 
+test('about page carries the Awaaz brand promise', async ({ page }) => {
+  await page.goto('about/');
+  await expect(page.getByText('Technology that listens. Intelligence that understands. A voice that feels familiar.')).toBeVisible();
+});
+
 test('mobile menu opens and navigates to the roadmap', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('');

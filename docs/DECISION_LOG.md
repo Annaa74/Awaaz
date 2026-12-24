@@ -2,6 +2,13 @@
 
 **Status:** Decisions accepted for the initial implementation; runtime and production validation remain open where noted.
 
+## 2026-12-24 — Adopt the Awaaz brand direction
+
+- **Decision:** Use warm white `#FFF9F1`, soft blue `#8DB6D9`, and warm orange `#F28B45`, with darker supporting colors for readable text and primary controls. Keep the site spacious, human, and language-led.
+- **Reference:** Sarvam AI's public product website informed general design lessons: strong editorial hierarchy, meaningful product demonstrations, Indian-language examples in context, clear capability groupings, and progressive disclosure from product value to technical detail.
+- **Boundary:** Awaaz uses original copy, marks, and assets. This reference does not imply a Sarvam partnership, affiliation, or endorsement.
+- **Logo status:** Waveform, abstract gateway, and abstract A monogram are explorations. The waveform remains provisional pending owner selection.
+
 ## 2026-12-24 — Begin with a local-first Android boundary
 
 - **Decision:** Keep contact lookup, action confirmation, and native device action on Android; add backend and persistence only for a demonstrated need.
