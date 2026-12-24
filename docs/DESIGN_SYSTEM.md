@@ -1,6 +1,6 @@
 # Design system direction
 
-**Status:** Direction only; no visual system or assets implemented.
+**Status:** Website foundations are implemented with CSS design tokens, original SVG brand mark, responsive interaction components, and automated route/accessibility checks. Tokens and component behavior have not had manual contrast, screen-reader, or device review. Android visual styling remains foundational.
 
 ## Visual language
 
@@ -14,4 +14,19 @@ Warm white and cream surfaces, soft blue as the primary interaction color, warm 
 - Motion respects reduced-motion preferences; color is never the sole status signal.
 - Layouts reflow across small screens and support readable contrast and focus indication.
 
-Tokens, typefaces, component variants, and contrast values remain to be selected and validated during the website design milestone.
+## Current website tokens
+
+Defined in `website/app/globals.css`:
+
+| Role | Token | Value |
+| --- | --- | --- |
+| Warm white | `--paper` | `#fbf9f4` |
+| Cream | `--cream` | `#f3efe5` |
+| Primary ink | `--ink` | `#1d2929` |
+| Supporting text | `--muted` | `#4f5e5c` |
+| Soft blue | `--blue` | `#5f8492` |
+| Deep blue | `--blue-dark` | `#315b68` |
+| Warm orange | `--orange` | `#df875d` |
+| Green status | `--green` | `#52745e` |
+
+The site uses system sans-serif and serif fallback stacks, visible keyboard focus, a skip link, responsive navigation/layouts, and reduced-motion handling. The interactive demo uses a shadcn/ui Button primitive and Motion for its state transitions. Playwright axe scans report no WCAG 2.1 A/AA violations on the seven routes; this is automated evidence only. Contrast sampling and manual assistive-technology review remain open.

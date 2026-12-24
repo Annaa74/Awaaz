@@ -1,6 +1,6 @@
 # System architecture
 
-**Status:** Proposed; boundaries and provider contracts require review before implementation.
+**Status:** Initial website and Android boundaries are implemented in source. Android compilation/runtime and production deployment are still unverified; backend/provider interfaces beyond Android's speech API remain deferred.
 
 ## Components and responsibilities
 
@@ -12,15 +12,16 @@
 
 ```mermaid
 flowchart TD
-  Person --> Android
-  Android -->|permission-scoped audio| Speech[On-device or selected speech service]
-  Speech -->|transcript and confidence metadata| Android
-  Android -->|local| Contacts[Android Contacts Provider]
-  Android -->|confirmed action| Platform[Android calling interface]
-  Android -. optional, minimized request .-> API[Backend API]
-  API --> Adapter[Provider adapter]
-  Adapter --> Vendor[Approved external provider]
-  Browser --> Website[Static or independently deployed website]
+  Person --> UI[Android foreground Compose UI]
+  UI --> SR[Android SpeechRecognizer]
+  SR -->|editable transcript; device/provider-dependent processing| Parser[Deterministic bounded parser]
+  Parser -->|supported call request| Contacts[Permission-gated local Contacts Provider]
+  Contacts --> Confirm[User selects and confirms]
+  Confirm --> Dialer[Android ACTION_DIAL]
+  Dialer --> Person
+  Browser --> Site[Static Next.js site]
+  Site --> Pages[GitHub Pages after CI success]
+  UI -. future capability only .-> API[Optional backend, not implemented]
 ```
 
 ## Trust boundaries
@@ -37,6 +38,8 @@ flowchart TD
 - Website claims must use the same capability status vocabulary as the product roadmap.
 - Provider interfaces and data-retention rules must be decided before remote speech integration.
 
+Current Android speech integration requests `hi-IN` and prefers Android's on-device recognizer when available; fallback behavior belongs to the device's recognition provider. The app reviews the transcript before parsing. The deterministic parser and contact resolver run locally, and the only call action is `ACTION_DIAL` after confirmation. The website demo is illustrative and has no Android or microphone integration.
+
 ## Deferred decisions
 
-Whether the MVP needs a backend; on-device versus hosted speech; authentication model; any persistence; wake-word approach; hosting provider; and final API contracts. Resolve only when a scoped capability requires them.
+Backend necessity, separate hosted speech provider choice, authentication, persistence, wake-word approach, physical-device support matrix, and final provider contracts remain deferred. Website hosting is selected as GitHub Pages, pending first deployment verification. Resolve other decisions only when a scoped capability requires them.
