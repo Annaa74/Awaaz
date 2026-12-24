@@ -1,13 +1,27 @@
 # Deployment strategy
 
-**Status:** Production branch policy is configured. GitHub Actions CI and static-site deployment definitions are prepared on an operations branch; they are not yet present on `main`, and no successful production deployment has been verified yet.
+**Status:** GitHub is the source of truth. `main` is the production branch for the static product website. The website is live on GitHub Pages; no backend, database, or Android distribution environment is deployed.
 
-`main` is the production branch. Changes reach it through pull requests after required CI passes. The production website is a static export hosted on GitHub Pages, deployed by GitHub Actions after a successful push to `main`. The repository site URL is expected to be `https://annaa74.github.io/Awaaz/`; verify the actual Pages URL and first deployment before advertising it.
+## Current pipeline
 
-Website, Android, and any future backend remain independently buildable and releasable. The website contains no backend secrets and needs no runtime service. There is no backend or persistent user data to deploy. Prefer managed, affordable hosting with TLS, access controls, secret management, logs/metrics, backups for justified persistent data, and a tested rollback path.
+1. Changes enter `main` through a pull request. The repository ruleset requires the `validate` status and linear history.
+2. GitHub Actions runs website and Android workstreams as independent CI jobs when their source exists. Website checks include dependency installation, lint, typecheck, static export, Playwright, and axe scans. Android checks include unit tests, lint, debug APK assembly, and API 35 emulator instrumentation.
+3. Only successful CI on `main` triggers the GitHub Pages deployment workflow. It rebuilds the static export from the validated commit, uploads a Pages artifact, and deploys it to the `github-pages` environment.
+4. The deployed website is verified at [annaa74.github.io/Awaaz](https://annaa74.github.io/Awaaz/).
 
-The website workflow builds from `website/` with a repository base path, uploads the static artifact, and deploys with the GitHub Pages environment. CI validates website lint, types, and production build; Android CI runs unit tests, lint, and debug assembly when its project exists. Dependabot proposes dependency and workflow-action updates.
+CI and Pages run on GitHub-hosted runners. There is no production API, secret, persistent data store, backup requirement, or custom domain configured. The workflow files live in `.github/workflows/ci.yml` and `.github/workflows/deploy-website.yml`.
 
-Rollback is performed by reverting the bad change through a pull request to `main`, after which Pages redeploys the restored artifact. Do not add Kubernetes or a database without a demonstrated need. Review Actions run results and the Pages deployment URL after the first production deployment.
+## Android releases
 
-GitHub Pages must be enabled with GitHub Actions as its source. The main branch ruleset must require a pull request and the `validate` status check while preventing deletion and force pushes. No backend cloud account, secret, or runtime environment is required for the static website.
+Android release signing, Play Console, internal distribution, staged rollout, crash monitoring, and rollback are not configured. Debug CI artifacts are validation outputs, not public releases. Before distributing an APK/AAB, define signing-key ownership and recovery, supported API/device matrix, privacy disclosures, staged rollout and rollback procedure, and a user support path. Never put signing credentials in the repository.
+
+## Future backend gate
+
+Do not provision an API, database, or cloud environment until a user requirement needs remote processing or persistence. If introduced, define separate development/staging/production configuration, server-side secrets, TLS, authentication, authorization, rate limits, request timeouts, cost limits, redacted logs, health checks, alerts, and tested rollback. Select an affordable managed host only after regional availability, data handling, observability, backup/restore, and migration costs are compared.
+
+## Operational constraints
+
+- `main` must remain green before deployment; use a pull request to revert a faulty website release, then verify the resulting Pages deployment.
+- Deployment reruns are available through the workflow's manual dispatch on `main`.
+- Static export does not support Next.js server-only routes or runtime APIs. Add server infrastructure only if a validated feature requires it.
+- Do not claim Android release readiness based on CI build artifacts; physical-device and distribution checks remain outstanding.
