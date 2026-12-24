@@ -25,6 +25,8 @@ Requires JDK 17 and Android SDK Platform 37. From this directory:
 
 Verified locally on JDK 17 and Android SDK Platform 37. The wrapper pins Gradle 9.6.0; the project uses Android Gradle Plugin 9.5.0, Kotlin 2.5.0 Compose compiler plugin, Activity Compose 1.13.0, Compose BOM 2026.09.00, and AndroidX Test Rules 1.7.0. Local command `./gradlew --no-daemon testDebugUnitTest lint assembleDebug` passed on 2026-12-24. Instrumentation tests require an emulator or device and have not been run.
 
+The repository CI runs those build checks and the Compose instrumentation suite on an Android emulator for pull requests and pushes to `main`. It uploads Android test reports and an emulator screenshot as workflow artifacts; hosted checks are still pending.
+
 Platform references: [SpeechRecognizer](https://developer.android.com/reference/android/speech/SpeechRecognizer), [RecognizerIntent](https://developer.android.com/reference/android/speech/RecognizerIntent), and [TextToSpeech](https://developer.android.com/reference/android/speech/tts/TextToSpeech).
 
 ## Deliberate limitations
