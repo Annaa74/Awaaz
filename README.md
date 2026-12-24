@@ -1,108 +1,121 @@
 # Awaaz
 
-**Awaaz is an independently developed, voice-first Android assistant focused on Hindi, Hinglish, and other Indian-language interactions.** This repository contains an early website foundation and a foreground Android call-assistant foundation. It is not a complete or production-ready assistant.
+**Technology that listens. Intelligence that understands. A voice that feels familiar.**
 
-The current Android slice is user-initiated from a visible screen: speech recognition produces an editable transcript, deterministic rules identify a supported call request, local Contacts lookup resolves candidates, and explicit confirmation opens the system dialer. It does not directly place a call. The website's “Call Betu” flow is an illustrative concept and does not use the device microphone, contacts, or Android APIs.
+Awaaz is an independently developed, voice-first Android assistant project focused on natural Hindi, Hinglish, and Indian-language interactions. The initial product target is a safe call handoff from a spoken request such as “Betu ko call kar do.”
+
+- **Product website:** [annaa74.github.io/Awaaz](https://annaa74.github.io/Awaaz/)
+- **Repository:** [github.com/Annaa74/Awaaz](https://github.com/Annaa74/Awaaz)
+- **Status:** Early development. The website is live; the Android foreground-assistant foundation is under development and has not been validated on a physical phone.
+
+## What Awaaz is building
+
+Awaaz aims to make common phone tasks accessible through natural speech, with local device actions, explicit confirmation, and clear recovery when something fails. The first Android slice is designed to recognize a Hindi call request, resolve a contact on-device, ask before handing off, and open Android's dialer. Awaaz must report a handoff accurately; opening the dialer does not mean a call was placed or answered.
 
 ## Current status
 
-| Area | Status |
-| --- | --- |
-| Product website | Implemented; lint, typecheck, static build, Playwright browser checks, and automated axe scans passed locally. Not deployed yet. |
-| Android app | Initial foreground flow implemented; local unit tests, lint, and debug APK assembly passed with JDK 17 and Android SDK Platform 37. Emulator/physical-device behavior remains unverified. |
-| Wake word / background listening | Planned; not implemented. |
-| Speech recognition | Android `SpeechRecognizer` integration implemented; requests `hi-IN`, prefers on-device recognition when available. Provider behavior and language availability vary by device. |
-| Intent and contacts | Deterministic supported call request parsing and permission-gated local Contacts matching implemented. |
-| Call behavior | Explicit confirmation followed by `ACTION_DIAL`; user reviews and places the call in the dialer. |
-| Spoken output | Optional generic status announcements when an offline English TTS voice is installed. No contact details are spoken. |
-| Backend / Sarvam integration | Not implemented. No backend is currently justified for the local device action slice. |
-| Production deployment | Main is the production branch with PR protections. CI and GitHub Pages workflows are prepared on an operations branch; first CI run and Pages deployment remain unverified. |
-| Physical-device validation | Not performed. |
+| Area | Status | Evidence and limits |
+| --- | --- | --- |
+| Product website | **Implemented and deployed** | Seven responsive pages; illustrative “Call Betu” walkthrough; static GitHub Pages deployment. The demo does not use a microphone or place a call. |
+| Android app | **In development** | Foreground Compose interface, tap-to-start speech recognition, deterministic call-request parsing, contact lookup, confirmation, and `ACTION_DIAL` are in the Android implementation workstream. Physical-device validation is outstanding. |
+| Wake word (“Hey Awaaz”) | **Planned / feasibility work** | Not implemented. Android background microphone access, battery impact, device support, and distribution policy require a dedicated feasibility gate. |
+| Backend | **Not implemented** | No backend is currently required for the local call flow. |
+| Sarvam integration | **Not implemented** | Sarvam products remain candidates for separately evaluated speech capabilities. There is no partnership or endorsement claim. |
+| Messaging, reminders, navigation, settings | **Planned** | Not implemented; excluded from the initial call-flow scope. |
 
-## Product vision
-
-Awaaz aims to let people request common device actions naturally, beginning with “Hey Awaaz, Betu ko call kar do.” A full target journey includes wake-word activation, speech capture, language and intent understanding, contact resolution, appropriate confirmation, native action, and an accurate spoken response. Only the foreground voice-to-dialer foundation described above is currently implemented; the wake word and end-to-end hands-free experience remain future work.
-
-## Architecture
+## How the initial Android flow is designed
 
 ```mermaid
-flowchart LR
-  U[User] --> UI[Android foreground Compose UI]
-  UI --> SR[Android SpeechRecognizer]
-  SR -->|editable transcript| P[Deterministic call parser]
-  P --> C[Permission-gated local Contacts query]
-  C --> X[Explicit confirmation]
-  X --> D[Android ACTION_DIAL]
-  D -->|user reviews and places call| TEL[System dialer]
-  W[Static Next.js website] --> PUB[Product information and illustrative demo]
+sequenceDiagram
+  actor User
+  participant App as Awaaz Android app
+  participant OS as Android speech and contacts APIs
+  participant Dialer as Android dialer
+  User->>App: Tap Start voice input
+  App->>OS: Request Hindi speech recognition
+  OS-->>App: Transcript for user review
+  User->>App: Choose Understand call request
+  App->>OS: Resolve matching contact locally
+  OS-->>App: Candidate contact(s)
+  App->>User: Show contact and ask for confirmation
+  User->>App: Confirm handoff
+  App->>Dialer: Open ACTION_DIAL with selected number
+  Dialer-->>User: Review or place call in system UI
 ```
 
-The Android client owns permissions, transcription review, deterministic intent parsing, local contact matching, confirmation, and the dialer handoff. Speech recognition is delegated to the Android recognition provider; on-device capability is preferred when exposed, but the default provider may process audio remotely. Awaaz does not retain recordings. No backend, database, or Sarvam integration exists yet. See [system architecture](docs/SYSTEM_ARCHITECTURE.md), [Android specification](docs/ANDROID_SPECIFICATION.md), and [security and privacy](docs/SECURITY_AND_PRIVACY.md).
+Each sensitive transition is visible. Contact access is requested only when a call request needs resolution. The app does not claim the call completed merely because it opened the dialer. See [system architecture](docs/SYSTEM_ARCHITECTURE.md) and [Android specification](docs/ANDROID_SPECIFICATION.md).
 
-## Repository layout
+## Website
 
-```text
-android/                 Kotlin / Jetpack Compose Android application
-website/                 Next.js static product website and Playwright suite
-docs/                    Product, architecture, security, operations, and plans
-evaluation/demo/         Website screenshots and click-through browser video
-.github/workflows/       CI and GitHub Pages deployment pipeline
-```
+The product site uses Next.js, TypeScript, Tailwind CSS, and Motion. It is statically exported and deployed to GitHub Pages from `main` after the required CI checks pass. The brand uses warm white `#FFF9F1`, soft blue `#8DB6D9`, and warm orange `#F28B45`, with darker semantic colors for readable text and controls.
 
-## Website development
+Pages: Home, Experience, Features, Languages, Technology, About, and Roadmap. The call-flow demo is an illustration, not a live assistant capability. Three original logo directions are being explored; the current mark is provisional.
 
-Requirements: Node.js 22 or newer (Next.js 16 requires a supported current Node release), npm, and Playwright Chromium for browser tests.
+### Run locally
 
 ```sh
 cd website
 npm ci
-npx playwright install chromium
+npm run dev
+```
+
+### Validate and build
+
+```sh
+cd website
 npm run lint
 npm run typecheck
 npm run build
 npm run e2e
-npm run capture
 ```
 
-The seven routes are Home, Experience, Features, Languages, Technology, About, and Roadmap. The production build is a static export configured for the GitHub Pages project path `/Awaaz`. Current captures and reproducible steps are in [evaluation/demo](evaluation/demo/README.md). Automated accessibility checks cover WCAG 2.1 A/AA rules; manual keyboard, screen-reader, zoom, and device review is still required.
+The Playwright suite checks routes, key interactions, responsive navigation, screenshots, and automated axe accessibility findings. Automated checks do not replace manual assistive-technology and device review.
 
-## Android development
+## Android application
 
-Requirements: JDK 17 and Android SDK Platform 37. An emulator or device is required for instrumentation tests.
+The Android client is built with Kotlin, Jetpack Compose, and Android native APIs. See [Android specification](docs/ANDROID_SPECIFICATION.md) for permissions, speech, local contact resolution, call confirmation, error handling, and the wake-word feasibility gate.
 
 ```sh
 cd android
 ./gradlew testDebugUnitTest lint assembleDebug
-./gradlew connectedDebugAndroidTest
 ```
 
-The app supports user-started voice input and typed call requests, handles microphone and Contacts permissions, lets the user review/edit recognition text, disambiguates multiple matching contacts, asks before opening the dialer, and reports failures without claiming a call succeeded. Test transcripts are not used as speech evidence. `./gradlew --no-daemon testDebugUnitTest lint assembleDebug` passed locally on 2026-12-24. See [Android demo instructions](android/evaluation/demo/README.md). No emulator or physical-device run or capture has been recorded yet.
+`connectedDebugAndroidTest` additionally requires a configured Android emulator or connected test device. Do not treat emulator UI tests as speech-recognition or physical-device validation. See [testing strategy](docs/TESTING_STRATEGY.md).
 
-## CI and deployment
+## Architecture and operations
 
-`main` is the production branch. Changes are intended to reach it by pull request after required validation. The prepared CI workflow runs website lint/typecheck/build and Android unit tests, lint, APK assembly, and Compose UI tests on an emulator. GitHub Pages deployment builds the website as a static artifact and publishes it after a push to `main`. The workflow definitions are not yet merged or verified in a hosted Actions run; Pages is not yet confirmed live. No backend infrastructure is deployed or required by the current feature slice.
+The Android app should own permissions, contact data, confirmation, and native actions. A backend should be added only when a concrete remote capability requires it. No database, account system, or cloud audio storage is currently in use.
 
-## Privacy and security
+GitHub Actions runs website and Android validation as independent jobs. The production branch is `main`; website deployment runs only from `main`. Android app distribution is not configured. See [deployment strategy](docs/DEPLOYMENT_STRATEGY.md) and [operational runbook](docs/OPERATIONAL_RUNBOOK.md).
 
-- Microphone and Contacts permissions are requested only for the corresponding user action.
-- Contact lookup and call intent parsing stay on-device.
-- Speech recognition may be processed by the configured Android provider; the UI discloses this variability and does not persist audio.
-- The app uses `ACTION_DIAL`, not direct-call permission, and requires a user confirmation before handing the number to the dialer.
-- Do not commit credentials, personal contact data, voice samples, or generated local build artifacts.
-- There are no server credentials, backend APIs, analytics, or persistent user records in the current implementation.
+## Security and privacy
 
-Review [threat model](docs/THREAT_MODEL.md) and [security and privacy](docs/SECURITY_AND_PRIVACY.md) before adding remote processing or more privileged device actions.
+- Keep contact lookup and native device actions on-device where possible.
+- Request Android permissions only when the user invokes a capability that needs them.
+- Never commit API keys, local `.env` files, personal audio, or contact data.
+- Do not put sensitive commands, contact details, or recordings in logs.
+- A speech-recognition provider may process audio remotely if on-device recognition is unavailable; the Android UI must disclose this limitation.
+
+Review [security and privacy](docs/SECURITY_AND_PRIVACY.md) and the [threat model](docs/THREAT_MODEL.md). This project has not completed a production security audit.
+
+## Repository map
+
+```text
+android/            Android app and tests
+website/            Product website and Playwright checks
+docs/               Product, architecture, design, security, and operations
+evaluation/         Demo captures and design explorations
+.github/workflows/  CI and website deployment
+```
+
+## Contributing
+
+Development changes should use focused branches and pull requests to `main`. Keep product status accurate, add or update tests for behavior changes, and document material architectural decisions in `docs/DECISION_LOG.md`. See [AGENTS.md](AGENTS.md) for repository instructions.
 
 ## Roadmap
 
-1. Merge and verify CI, then deploy the static website from protected `main`.
-2. Run Android unit and emulator UI tests in hosted CI; correct any build/runtime issues they reveal.
-3. Validate speech provider behavior, Hindi/Hinglish parsing, permissions, contact ambiguity, lifecycle interruptions, TTS availability, and dialer handoff on supported physical devices.
-4. Evaluate wake-word feasibility and privacy/battery constraints before implementing any background microphone behavior.
-5. Evaluate Sarvam or other providers only for capabilities that cannot be handled locally; document cost, latency, data handling, and failure behavior first.
+The next priorities are reliable Android foreground voice interaction, emulator and physical-device validation, accurate voice/action feedback, and a separate feasibility decision for wake-word support. Provider integrations, backend services, and additional actions should be added only when justified. See [roadmap](docs/ROADMAP.md).
 
-Messaging, reminders, app launching, settings, calendar, navigation, personalized context, and continuous wake-word listening are planned possibilities, not implemented capabilities. Keep [roadmap](docs/ROADMAP.md) and the decision log current as implementation changes.
+## License
 
-## Contribution and licensing
-
-Use scoped feature branches and pull requests into protected `main`. Keep product and implementation status truthful and add evidence for test claims. The project license remains undecided; no reuse or redistribution permission is granted until a license is selected.
+No license has been selected. All rights are reserved by default; no reuse or redistribution permission is granted unless a license is added.
