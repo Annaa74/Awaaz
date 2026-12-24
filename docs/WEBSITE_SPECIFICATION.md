@@ -1,12 +1,12 @@
 # Website specification
 
-**Status:** In development. A seven-route static website foundation is implemented under `website/`; build, lint, typecheck, and browser checks have been run locally. It has not been deployed.
+**Status:** Implemented and deployed as a seven-route static website at [annaa74.github.io/Awaaz](https://annaa74.github.io/Awaaz/). The warm cream, soft blue, and orange palette follows the approved Awaaz identity. Automated browser and accessibility checks pass; manual assistive-technology review remains open.
 
 ## Current implementation
 
-The current site uses Next.js App Router, TypeScript, Tailwind CSS 4, and static export for GitHub Pages at `/Awaaz`. Home, Experience, Features, Languages, Technology, About, and Roadmap routes are present. The Call Betu interaction is illustrative only: it does not access microphone, contacts, or Android actions. Android assistant capabilities remain unimplemented.
+The site uses Next.js App Router, TypeScript, Tailwind CSS 4, and static export for GitHub Pages at `/Awaaz`. Home, Experience, Features, Languages, Technology, About, and Roadmap routes are present. The Call Betu interaction is illustrative only: it does not access the microphone, contacts, or Android actions. Android implementation status is tracked in [ANDROID_SPECIFICATION.md](ANDROID_SPECIFICATION.md).
 
-Tailwind CSS 4 is configured with warm site tokens. The interactive concept uses a small shadcn/ui Button primitive and Motion transitions that respect reduced-motion preferences. Playwright checks cover route headings/navigation, the illustrative demo, mobile menu navigation, and automated axe-core WCAG 2.1 A/AA rules. These automated checks do not replace manual assistive-technology and device validation. Demo evidence and reproduction steps are kept in `evaluation/demo/`.
+Tailwind CSS 4 is configured with the Awaaz warm-white `#FFF9F1`, soft-blue `#8DB6D9`, and orange `#F28B45` tokens, plus darker contrast-safe semantic colors. The interactive concept uses a small shadcn/ui Button primitive and Motion transitions that respect reduced-motion preferences. Playwright checks cover route headings/navigation, the illustrative demo, mobile menu navigation, brand copy, and automated axe-core WCAG 2.1 A/AA rules. These automated checks do not replace manual assistive-technology and device validation. Demo evidence and reproduction steps are kept in `evaluation/demo/`.
 
 ## Purpose and pages
 
@@ -19,8 +19,8 @@ Responsive navigation, original wordmark/logo, animated voice orb or waveform, i
 ## Home page content order
 
 1. Plain statement of the product and current status.
-2. “Call Betu” interaction demo showing wake/listen, transcription, contact resolution, confirmation, Android handoff, and spoken response as a proposed flow.
-3. What is implemented today (currently none) and what is planned.
+2. “Call Betu” interaction demo showing the proposed flow from wake/listen through Android handoff.
+3. Current capabilities and planned work, labeled accurately.
 4. Product principles and local-versus-cloud explanation.
 5. Architecture and roadmap links.
 

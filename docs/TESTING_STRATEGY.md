@@ -1,11 +1,42 @@
 # Testing strategy
 
-**Status:** Website checks and Android unit tests, lint, and debug APK assembly have passed locally. Android instrumentation, emulator, physical-device, and hosted CI checks remain pending.
+**Status:** Website lint, typecheck, static build, and Playwright/axe checks pass in the hosted workflow. Android unit tests, lint, debug APK assembly, and three Compose UI tests pass in hosted CI on an API 35 software emulator. Physical-device and speech tests have not been performed.
 
-Website validation from `website/` passed on 2026-12-24: `npm run lint`, `npm run typecheck`, `npm run build`, `npm run e2e` (4/4 tests), and `npm run capture` (1/1). Browser tests visited all seven routes, checked mobile navigation and the illustrative Call Betu flow, and ran axe-core WCAG 2.1 A/AA scans with no reported violations. The capture run produced desktop/mobile screenshots, a final demo-state screenshot, and a click-through WebM under `evaluation/demo/`.
+## Website
 
-Android command `./gradlew --no-daemon testDebugUnitTest lint assembleDebug` passed on 2026-12-24 with JDK 17 and Android SDK Platform 37. Unit tests cover deterministic call parsing and session transitions. Compose UI tests cover the privacy/status copy, unsupported typed requests, and supported call intent with no contact match, but have not yet run. The CI definition is intended to run unit tests, lint, debug assembly, and emulator UI tests. Hosted results are not verified until a hosted run succeeds.
+From `website/`, run:
 
-Remaining validation includes Android permission denial and grant paths, multiple contacts, real speech recognition availability and language behavior, call handoff, activity interruptions, offline/provider failure, TTS fallback, keyboard/screen-reader/zoom website review, physical-device behavior, dependency/security review, performance/battery measurement, and failure injection. Website axe checks do not substitute for manual accessibility testing. Do not infer Android runtime support from source inspection or a compile alone.
+```sh
+npm ci
+npm run lint
+npm run typecheck
+npm run build
+npm run e2e
+```
 
-Android validation must include supported physical devices and OS/API versions. Website validation should include responsive, keyboard, accessibility, and browser checks. Backend security and performance checks apply only if a backend is implemented. Record exact commands, environment, and outcomes; never infer device behavior from a compile alone.
+The Playwright suite checks all seven routes, the illustrative Call Betu interaction, mobile navigation, and axe-core WCAG 2.1 A/AA rules. Latest successful local run: 5 tests passed, including seven-route axe scans. Demo captures are kept in `evaluation/demo/`. Automated accessibility findings do not replace screen-reader, keyboard, zoom, contrast, or mobile-device review.
+
+## Android
+
+From `android/`, with JDK 17 and the Android SDK installed:
+
+```sh
+./gradlew --no-daemon testDebugUnitTest lint assembleDebug
+./gradlew --no-daemon connectedDebugAndroidTest
+```
+
+The first command passes locally and in hosted CI. Unit tests cover deterministic call parsing and session transitions. Three Compose UI tests cover initial privacy/capability disclosures, unsupported typed requests, and a supported typed request with no matching contact. Hosted emulator setup uses Android API 35 and software CPU emulation because the Linux runner has no hardware acceleration. The latest hosted run passed all three UI tests. The workflow captures an idle-screen screenshot before instrumentation and retains test reports as a 14-day GitHub Actions artifact.
+
+Emulator tests do not validate speech-service behavior, provider privacy, wake-word operation, real contact data, or device/OEM characteristics. Physical Android testing is a release gate.
+
+## Remaining validation
+
+- Permission grant, denial, and recovery flows.
+- Multiple contacts and duplicate/partial name matching.
+- Actual Hindi/Hinglish speech recognition, network fallback disclosures, and recognizer failures.
+- Dialer handoff and cancellation on supported physical devices.
+- Activity interruption, screen lock, lifecycle cancellation, and TTS unavailable/failure paths.
+- Manual accessibility review using TalkBack, keyboard/switch access, zoom, and contrast checks.
+- Dependency and security review, failure injection, performance, latency, and battery measurement.
+
+Record exact commands, environment, and outcomes. A compile does not establish device behavior, and an illustrative website flow does not establish a working assistant capability.

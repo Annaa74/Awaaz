@@ -1,6 +1,6 @@
 # System architecture
 
-**Status:** Initial website and Android boundaries are implemented in source. Android compilation/runtime and production deployment are still unverified; backend/provider interfaces beyond Android's speech API remain deferred.
+**Status:** Static website is deployed on GitHub Pages. Android foreground boundaries are implemented in source; local and hosted builds pass, while emulator instrumentation and device behavior remain under validation. Backend and separate provider integrations are deferred.
 
 ## Components and responsibilities
 
@@ -42,4 +42,4 @@ Current Android speech integration requests `hi-IN` and prefers Android's on-dev
 
 ## Deferred decisions
 
-Backend necessity, separate hosted speech provider choice, authentication, persistence, wake-word approach, physical-device support matrix, and final provider contracts remain deferred. Website hosting is selected as GitHub Pages, pending first deployment verification. Resolve other decisions only when a scoped capability requires them.
+Backend necessity, separate hosted speech provider choice, authentication, persistence, wake-word approach, physical-device support matrix, and final provider contracts remain deferred. Website hosting is GitHub Pages and has been deployed. Resolve other decisions only when a scoped capability requires them.
