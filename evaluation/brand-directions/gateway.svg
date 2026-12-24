@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Abstract Indian gateway identity exploration</title>
+  <path d="M20 108V61a44 44 0 0 1 88 0v47" fill="none" stroke="#315B68" stroke-width="7" stroke-linecap="round"/>
+  <path d="M37 108V62a27 27 0 0 1 54 0v46" fill="#EAF2F7" stroke="#8DB6D9" stroke-width="3"/>
+  <path d="M44 78h10l5-11 8 22 7-17 6 10h8" fill="none" stroke="#315B68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="97" cy="30" r="6" fill="#F28B45"/>
+</svg>

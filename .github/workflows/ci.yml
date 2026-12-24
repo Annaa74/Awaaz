@@ -1,0 +1,188 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  detect:
+    name: detect workstreams
+    runs-on: ubuntu-latest
+    outputs:
+      website: ${{ steps.workstreams.outputs.website }}
+      android: ${{ steps.workstreams.outputs.android }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+
+      - name: Detect implemented workstreams
+        id: workstreams
+        run: |
+          if [ -f website/package.json ]; then echo "website=true" >> "$GITHUB_OUTPUT"; else echo "website=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -x android/gradlew ]; then echo "android=true" >> "$GITHUB_OUTPUT"; else echo "android=false" >> "$GITHUB_OUTPUT"; fi
+
+  website:
+    name: website
+    needs: detect
+    if: ${{ needs.detect.outputs.website == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install website dependencies
+        working-directory: website
+        run: npm ci
+
+      - name: Lint website
+        working-directory: website
+        run: npm run lint
+
+      - name: Typecheck website
+        working-directory: website
+        run: npm run typecheck
+
+      - name: Build website
+        working-directory: website
+        env:
+          NEXT_PUBLIC_BASE_PATH: /Awaaz
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        working-directory: website
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser and accessibility checks
+        working-directory: website
+        run: npm run e2e
+
+      - name: Upload Playwright failure evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: website-playwright-evidence
+          path: evaluation/demo/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  android:
+    name: android
+    needs: detect
+    if: ${{ needs.detect.outputs.android == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+
+      - name: Set up Java
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v3
+
+      - name: Install Android compile SDK and build tools
+        run: android --no-metrics --sdk="$ANDROID_HOME" sdk install platforms/android-37.2 build-tools/37.0.0 platform-tools
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+
+      - name: Build Android and run local unit tests
+        working-directory: android
+        run: ./gradlew --no-daemon testDebugUnitTest lint assembleDebug
+
+      - name: Run Android UI tests on an emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            cd android
+            ./gradlew --no-daemon connectedDebugAndroidTest
+            mkdir -p evaluation/demo
+            adb shell am start -W -n com.awaaz.assistant/.MainActivity
+            sleep 2
+            adb exec-out screencap -p > evaluation/demo/android-emulator-idle.png
+
+      - name: Upload Android test reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: android-test-reports
+          path: |
+            android/app/build/reports/tests/
+            android/app/build/outputs/androidTest-results/
+            android/evaluation/demo/android-emulator-idle.png
+          if-no-files-found: ignore
+          retention-days: 14
+
+  validate:
+    name: validate
+    if: ${{ always() }}
+    needs: [detect, website, android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source for bootstrap validation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Require both workstreams to pass
+        env:
+          DETECT_RESULT: ${{ needs.detect.result }}
+          WEBSITE_RESULT: ${{ needs.website.result }}
+          ANDROID_RESULT: ${{ needs.android.result }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -eu
+          test "$DETECT_RESULT" = success
+          check_result() {
+            result="$1"
+            source_path="$2"
+            if [ "$result" = success ]; then
+              return 0
+            fi
+            if [ "$result" != skipped ]; then
+              echo "Validation job failed: $source_path ($result)"
+              return 1
+            fi
+            if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+              if git cat-file -e "$PR_BASE_SHA:$source_path" 2>/dev/null; then
+                echo "Validation job skipped even though base contains $source_path"
+                return 1
+              fi
+              return 0
+            fi
+            if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/main ] && [ ! -e "$source_path" ]; then
+              return 0
+            fi
+            echo "Validation job unexpectedly skipped: $source_path"
+            return 1
+          }
+          check_result "$WEBSITE_RESULT" website/package.json
+          check_result "$ANDROID_RESULT" android/gradlew

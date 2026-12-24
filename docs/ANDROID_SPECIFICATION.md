@@ -1,24 +1,35 @@
 # Android specification
 
-**Status:** Planned; no Android project or device validation exists.
+**Status:** Foreground assistant foundation implemented in the Android workstream; hosted emulator UI validation is pending. No physical-device, speech-provider, or wake-word validation has been completed. The app is not release-ready.
 
-## Initial implementation sequence
+## Implemented foundation
 
-1. Compose assistant interface and explicit session states.
-2. Runtime microphone permission and rationale; contacts permission only when needed.
-3. Foreground audio session lifecycle with interruption, cancellation, and cleanup.
-4. Speech recognition adapter, initially capable of using a user-visible foreground session.
-5. Bounded call-intent interpretation, deterministic where possible.
-6. Local contact matching with ambiguity handling.
-7. Confirmation and cancellation.
-8. Supported native dialer/call intent, selected after policy and permission review.
-9. TTS with text fallback and accurate action-result state.
-10. Error recovery and privacy controls.
+- Kotlin and Jetpack Compose assistant screen using Awaaz's semantic light palette.
+- Microphone permission and explicit tap-to-start foreground speech recognition requesting `hi-IN`.
+- On-device recognition is preferred when the Android recognizer reports support. Otherwise the configured Android recognition provider may process audio remotely; the UI discloses this and offers typed input.
+- Transcript review before a bounded deterministic parser recognizes supported English, Roman Hindi/Hinglish, and Devanagari call phrases.
+- Contacts permission requested only when interpreting a call request; matching contacts are read locally and ambiguous or missing results do not proceed.
+- Explicit confirmation before opening Android `ACTION_DIAL`. The user still controls whether to place the call in the system dialer.
+- Visible status/error text plus optional generic status speech only when an installed offline English TTS voice is available. Contact names and phone numbers are not spoken by this status path.
+- Recognition is cancelled when the activity stops; microphone input is not kept running in the background.
 
-## Platform investigation gate
+## Not implemented
 
-Before wake-word work, verify current Android documentation and target API behavior for `VoiceInteractionService`, foreground services, microphone access restrictions, battery impact, Play policy, and OEM variability. Always-on listening is not assumed. Record supported devices and limitations.
+- “Hey Awaaz” wake word or background hotword listening.
+- `VoiceInteractionService`, default-assistant role, direct calling, or any background call action.
+- Sarvam or other cloud-provider SDK integration, Awaaz backend, account system, or persistent audio storage.
+- Messaging, settings changes, reminders, navigation, additional actions, and broad conversational orchestration.
 
-## Acceptance and validation
+## Wake-word feasibility gate
 
-Use the PRD scenarios for zero/one/multiple contact matches, denial, cancellation, interruption, offline/provider failure, and unavailable TTS. Physical-device testing is required before claiming device support. Current host has no detected Java runtime, Android SDK tools, or `adb`; setup is outstanding.
+Android keeps the currently selected `VoiceInteractionService` available for hotword listening, but this app does not currently implement or register one. Modern Android also applies while-in-use microphone restrictions to foreground services; a normal app cannot treat a persistent microphone as unrestricted. AOSP's hardware hotword path depends on device DSP and platform interfaces, and emulator support is not representative of physical hotword hardware. Any wake-word proposal needs a separate decision covering default-assistant onboarding, model licensing and language quality, supported hardware/API combinations, battery measurements, privacy UX, distribution policy, and recovery behavior.
+
+References: [VoiceInteractionService API](https://developer.android.com/reference/android/service/voice/VoiceInteractionService), [foreground-service background-start restrictions](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start), and [AOSP voice interaction guide](https://source.android.com/docs/automotive/voice/voice_interaction_guide/app_development).
+
+## Validation status
+
+- Local: `./gradlew --no-daemon testDebugUnitTest lint assembleDebug` passes with JDK 17 and the configured Android SDK.
+- Hosted CI: unit tests, lint, and debug APK assembly pass. The emulator UI job has booted successfully under software emulation; instrumentation is being rerun after correcting the workflow's module-directory handling.
+- Physical device: not tested. Permission paths, speech recognition languages/providers, contact edge cases, dialer handoff, interruptions, TTS availability, battery use, and OEM behavior still require validation.
+
+Do not claim the acceptance scenario “Hey Awaaz → call” works end to end. The current supported starting point is a user tapping the foreground voice-input button, reviewing the transcript, processing the call request, and confirming an Android dialer handoff.

@@ -1,12 +1,12 @@
 # Roadmap
 
-**Status:** Proposed sequence; milestones are not commitments.
+**Status:** The website foundation is implemented and live. Android foreground-assistant source is in development; hosted emulator instrumentation is pending. This is an engineering sequence, not a release commitment.
 
-1. **Foundation review:** settle product contract, architecture boundaries, privacy model, tools, and repository publication decision.
-2. **Website:** initialize verified compatible dependencies; implement status-accurate pages and accessible interaction demonstration; validate responsive behavior.
-3. **Android foreground assistant:** app shell, permission and audio lifecycle, speech adapter, bounded intent, local contact resolution, confirmation, native call handoff, spoken/text feedback.
-4. **Feasibility and integration:** verify speech provider choices and Android assistant/wake-word constraints; implement only justified integrations.
-5. **Backend/operations:** add API, secrets, telemetry, deployment, and persistence only where the product requires them.
-6. **Validation:** physical-device, security, performance, failure, and cost evaluation before release claims.
+1. **Foundation:** product and architecture documents, the public repository, protected production `main`, CI, and static website deployment are established. Licensing remains undecided.
+2. **Website:** seven status-accurate routes and an accessible illustrative interaction are implemented, tested, and deployed. Complete manual accessibility review and select a final mark after owner review of the three explorations.
+3. **Android foreground assistant:** source covers tap-to-start speech, bounded intent, local contact resolution, confirmation, native dialer handoff, and optional spoken status. Complete hosted emulator instrumentation, then validate on physical devices.
+4. **Speech and wake-word feasibility:** measure recognizer quality and remote-processing behavior; evaluate providers and Android wake-word constraints before any integration.
+5. **Backend and operations:** add API, secrets, telemetry, deployment environments, or persistence only if a product requirement justifies them.
+6. **Release validation:** complete physical-device, privacy/security, performance, failure, accessibility, and cost evaluation before release claims.
 
 Messaging, reminders, navigation, settings, additional languages, personalization, and continuous wake-word listening remain planned possibilities, not current functionality.

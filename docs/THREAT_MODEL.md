@@ -1,6 +1,6 @@
 # Threat model
 
-**Status:** Initial planning model; implementation-specific assessment pending.
+**Status:** Initial model informed by the current foreground Android and static website implementation. Formal security review and device/provider validation remain pending; no backend or persistent data store exists.
 
 | Threat | Impact | Initial control direction |
 | --- | --- | --- |
