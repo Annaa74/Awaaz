@@ -1,6 +1,6 @@
 # Android specification
 
-**Status:** Initial foreground call flow is implemented under `android/`. It has not yet been compiled or exercised on an emulator or physical device; automated tests are present and awaiting the first CI run.
+**Status:** Initial foreground call flow is implemented under `android/`; local unit tests, Android lint, and debug APK assembly passed on 2026-12-24 using JDK 17 and Android SDK Platform 37. Emulator and physical-device behavior remain unverified.
 
 ## Implemented foundation
 
@@ -14,7 +14,7 @@
 - Optional generic status announcements only when an offline English voice exists; personal contact details are not passed to TTS. Visible text remains the fallback.
 - No audio recording persistence, backend, Sarvam integration, wake word, or background microphone service.
 
-The implementation and current device limitations are described in [`android/README.md`](../android/README.md). Typed parser/session unit tests and Compose UI tests exist; execution is pending a usable JDK/SDK environment or the first hosted CI run.
+The implementation and current device limitations are described in [`android/README.md`](../android/README.md). Typed parser/session unit tests passed locally. Compose UI tests exist but require an emulator and have not yet run.
 
 ## Platform investigation gate
 
@@ -22,4 +22,4 @@ Before wake-word work, verify current Android documentation and target API behav
 
 ## Acceptance and validation
 
-Current automated cases cover parser inputs, session transitions, initial screen/privacy disclosure, unsupported typed commands, and a supported call intent with no contact match. Instrumentation does not fake speech recognition or a successful call. Multi-match selection, permission denial, real speech-provider language behavior, confirmation-to-dialer handoff, lifecycle interruptions, offline behavior, and TTS availability still require emulator/device coverage. Physical-device testing is required before claiming device support. This workstation has no usable Java runtime, Android SDK tools, or `adb`; first hosted CI results are pending.
+Current local unit cases cover parser inputs and session transitions. Instrumentation cases cover initial screen/privacy disclosure, unsupported typed commands, and a supported call intent with no contact match. Instrumentation does not fake speech recognition or a successful call. Multi-match selection, permission denial, real speech-provider language behavior, confirmation-to-dialer handoff, lifecycle interruptions, offline behavior, and TTS availability still require emulator/device coverage. Physical-device testing is required before claiming device support. Hosted CI and emulator validation remain pending.

@@ -9,7 +9,7 @@ The current Android slice is user-initiated from a visible screen: speech recogn
 | Area | Status |
 | --- | --- |
 | Product website | Implemented; lint, typecheck, static build, Playwright browser checks, and automated axe scans passed locally. Not deployed yet. |
-| Android app | Initial foreground flow implemented. Automated tests are present but have not run because this workstation has no usable JDK/Android SDK. CI is being established. |
+| Android app | Initial foreground flow implemented; local unit tests, lint, and debug APK assembly passed with JDK 17 and Android SDK Platform 37. Emulator/physical-device behavior remains unverified. |
 | Wake word / background listening | Planned; not implemented. |
 | Speech recognition | Android `SpeechRecognizer` integration implemented; requests `hi-IN`, prefers on-device recognition when available. Provider behavior and language availability vary by device. |
 | Intent and contacts | Deterministic supported call request parsing and permission-gated local Contacts matching implemented. |
@@ -68,7 +68,7 @@ The seven routes are Home, Experience, Features, Languages, Technology, About, a
 
 ## Android development
 
-Requirements: JDK 17, Android SDK Platform 37, Android Gradle tooling, and an emulator or device.
+Requirements: JDK 17 and Android SDK Platform 37. An emulator or device is required for instrumentation tests.
 
 ```sh
 cd android
@@ -76,7 +76,7 @@ cd android
 ./gradlew connectedDebugAndroidTest
 ```
 
-The app supports user-started voice input and typed call requests, handles microphone and Contacts permissions, lets the user review/edit recognition text, disambiguates multiple matching contacts, asks before opening the dialer, and reports failures without claiming a call succeeded. Test transcripts are not used as speech evidence. See [Android demo instructions](android/evaluation/demo/README.md). No physical-device run or capture has been recorded yet.
+The app supports user-started voice input and typed call requests, handles microphone and Contacts permissions, lets the user review/edit recognition text, disambiguates multiple matching contacts, asks before opening the dialer, and reports failures without claiming a call succeeded. Test transcripts are not used as speech evidence. `./gradlew --no-daemon testDebugUnitTest lint assembleDebug` passed locally on 2026-12-24. See [Android demo instructions](android/evaluation/demo/README.md). No emulator or physical-device run or capture has been recorded yet.
 
 ## CI and deployment
 

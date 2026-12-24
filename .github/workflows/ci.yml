@@ -15,8 +15,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  detect:
+    name: detect workstreams
+    runs-on: ubuntu-latest
+    outputs:
+      website: ${{ steps.workstreams.outputs.website }}
+      android: ${{ steps.workstreams.outputs.android }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+
+      - name: Detect implemented workstreams
+        id: workstreams
+        run: |
+          if [ -f website/package.json ]; then echo "website=true" >> "$GITHUB_OUTPUT"; else echo "website=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -x android/gradlew ]; then echo "android=true" >> "$GITHUB_OUTPUT"; else echo "android=false" >> "$GITHUB_OUTPUT"; fi
+
   website:
     name: website
+    needs: detect
+    if: ${{ needs.detect.outputs.website == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -67,6 +85,8 @@ jobs:
 
   android:
     name: android
+    needs: detect
+    if: ${{ needs.detect.outputs.android == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -83,7 +103,7 @@ jobs:
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v3
 
       - name: Install Android compile SDK and build tools
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+        run: android --no-metrics --sdk="$ANDROID_HOME" sdk install platforms/android-37.2 build-tools/37.0.0 platform-tools
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
@@ -124,13 +144,45 @@ jobs:
   validate:
     name: validate
     if: ${{ always() }}
-    needs: [website, android]
+    needs: [detect, website, android]
     runs-on: ubuntu-latest
     steps:
+      - name: Check out source for bootstrap validation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+        with:
+          fetch-depth: 0
+
       - name: Require both workstreams to pass
         env:
+          DETECT_RESULT: ${{ needs.detect.result }}
           WEBSITE_RESULT: ${{ needs.website.result }}
           ANDROID_RESULT: ${{ needs.android.result }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          test "$WEBSITE_RESULT" = success
-          test "$ANDROID_RESULT" = success
+          set -eu
+          test "$DETECT_RESULT" = success
+          check_result() {
+            result="$1"
+            source_path="$2"
+            if [ "$result" = success ]; then
+              return 0
+            fi
+            if [ "$result" != skipped ]; then
+              echo "Validation job failed: $source_path ($result)"
+              return 1
+            fi
+            if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+              if git cat-file -e "$PR_BASE_SHA:$source_path" 2>/dev/null; then
+                echo "Validation job skipped even though base contains $source_path"
+                return 1
+              fi
+              return 0
+            fi
+            if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/main ] && [ ! -e "$source_path" ]; then
+              return 0
+            fi
+            echo "Validation job unexpectedly skipped: $source_path"
+            return 1
+          }
+          check_result "$WEBSITE_RESULT" website/package.json
+          check_result "$ANDROID_RESULT" android/gradlew

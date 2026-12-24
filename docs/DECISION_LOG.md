@@ -33,6 +33,12 @@
 - **Reason:** The user can review or cancel the action in the system dialer; Awaaz cannot mistake handoff for a completed call.
 - **State:** Implemented in source; Android build and runtime verification pending.
 
+## 2026-12-24 — Pin Android build tooling to a released plugin
+
+- **Decision:** Use Android Gradle Plugin 9.5.0 with Gradle 9.6.0 for the Android foundation.
+- **Reason:** The initially pinned AGP 9.6.0 could not be resolved from the configured plugin repositories. AGP 9.5.0 is a released version and the local build completed with it.
+- **State:** Unit tests, lint, and debug APK assembly pass locally; emulator and physical-device validation remain pending.
+
 ## 2026-12-24 — Website is a static export
 
 - **Decision:** Build the product site as a static Next.js export at the GitHub Pages project path `/Awaaz`.
