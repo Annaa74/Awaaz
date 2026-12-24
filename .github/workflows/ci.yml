@@ -114,6 +114,10 @@ jobs:
 
       - name: Run Android UI tests on an emulator
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        env:
+          # GitHub's hosted Linux runner may expose no KVM acceleration. Newer
+          # emulator builds require this opt-in to fall back to QEMU TCG.
+          ANDROID_I_WANT_MY_TCG: yes
         with:
           api-level: 35
           target: google_apis
@@ -122,12 +126,12 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: |
-            cd android
-            ./gradlew --no-daemon connectedDebugAndroidTest
-            mkdir -p evaluation/demo
+            mkdir -p android/evaluation/demo
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             adb shell am start -W -n com.awaaz.assistant/.MainActivity
             sleep 2
-            adb exec-out screencap -p > evaluation/demo/android-emulator-idle.png
+            adb exec-out screencap -p > android/evaluation/demo/android-emulator-idle.png
+            cd android && ./gradlew --no-daemon connectedDebugAndroidTest
 
       - name: Upload Android test reports
         if: ${{ always() }}
