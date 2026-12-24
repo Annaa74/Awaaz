@@ -32,22 +32,22 @@
 - **Decision:** `main` is the production branch. Require PR and passing CI before changes land there. Deploy the statically exported website to GitHub Pages from `main` with GitHub Actions.
 - **Reason:** The website is informational and interactive but does not require server-side runtime features. Static hosting avoids an unnecessary backend and keeps initial operating cost low. Android artifacts remain independently built and released.
 - **Trade-offs:** Next.js server-only features are unavailable in the static export; repository base path must be configured. A custom domain and app distribution are not yet set up.
-- **State:** Main branch PR ruleset is configured. CI and Pages workflow files are prepared on `ops/deployment-pipeline`; they still require merge and hosted run. Pages source and first deployment remain unverified.
+- **State:** Public repository and protected `main` are active. Pull requests require CI, and the static website deploy workflow has completed successfully. The live site is available at [annaa74.github.io/Awaaz](https://annaa74.github.io/Awaaz/). Android app distribution is not configured.
 
 ## 2026-12-24 — Call handoff uses ACTION_DIAL
 
 - **Decision:** Require explicit confirmation, then open Android's dialer with the selected number. Do not use direct-call permission in the initial slice.
 - **Reason:** The user can review or cancel the action in the system dialer; Awaaz cannot mistake handoff for a completed call.
-- **State:** Implemented in source; Android build and runtime verification pending.
+- **State:** Implemented in the Android foreground flow. Local unit tests, lint, and debug APK assembly pass; hosted emulator UI validation is in progress. Physical-device testing remains pending.
 
 ## 2026-12-24 — Pin Android build tooling to a released plugin
 
 - **Decision:** Use Android Gradle Plugin 9.5.0 with Gradle 9.6.0 for the Android foundation.
 - **Reason:** The initially pinned AGP 9.6.0 could not be resolved from the configured plugin repositories. AGP 9.5.0 is a released version and the local build completed with it.
-- **State:** Unit tests, lint, and debug APK assembly pass locally; emulator and physical-device validation remain pending.
+- **State:** Local unit tests, lint, and debug APK assembly pass. Hosted emulator validation is in progress; physical-device validation remains pending.
 
 ## 2026-12-24 — Website is a static export
 
 - **Decision:** Build the product site as a static Next.js export at the GitHub Pages project path `/Awaaz`.
 - **Reason:** Current site needs no server-side runtime, persistence, or backend and can be hosted with low operational overhead.
-- **State:** Local static build and browser checks passed; production deployment pending.
+- **State:** Local static build and browser checks passed; production deployment is live at [annaa74.github.io/Awaaz](https://annaa74.github.io/Awaaz/).
