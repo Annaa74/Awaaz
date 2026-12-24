@@ -1,0 +1,42 @@
+# System architecture
+
+**Status:** Proposed; boundaries and provider contracts require review before implementation.
+
+## Components and responsibilities
+
+- **Android assistant:** UI/session state, permissions, capture lifecycle, transcript display, deterministic intent routing, local contact lookup, confirmation, Android action handoff, and user-facing recovery.
+- **Optional service boundary:** authenticated, validated, rate-limited API for only those operations that cannot reasonably run on-device. It must not proxy contacts or device actions.
+- **Provider adapters:** isolate any speech/language vendor behind narrow interfaces, explicit timeouts, bounded retries, redacted telemetry, and failure mapping.
+- **Website:** public product information and interactive explanation; no device permissions, secrets, or operational dependency on the assistant API for static content.
+- **Infrastructure:** managed deployment, secret storage, monitoring, backups only if persistence is later justified.
+
+```mermaid
+flowchart TD
+  Person --> Android
+  Android -->|permission-scoped audio| Speech[On-device or selected speech service]
+  Speech -->|transcript and confidence metadata| Android
+  Android -->|local| Contacts[Android Contacts Provider]
+  Android -->|confirmed action| Platform[Android calling interface]
+  Android -. optional, minimized request .-> API[Backend API]
+  API --> Adapter[Provider adapter]
+  Adapter --> Vendor[Approved external provider]
+  Browser --> Website[Static or independently deployed website]
+```
+
+## Trust boundaries
+
+1. Microphone and Contacts APIs are permission boundaries on-device.
+2. Any network upload crosses the device-to-service boundary and must be disclosed, encrypted, minimized, and time bounded.
+3. Backend-to-provider traffic uses server-managed credentials and provider-specific data controls.
+4. Website visitors are untrusted inputs; public pages must not expose credentials or internal operational data.
+
+## Coordination contracts
+
+- Android owns action authorization and execution; backend responses may suggest an intent but cannot directly execute a native action.
+- Speech integrations return transcript plus available confidence/locale metadata; callers must handle missing confidence.
+- Website claims must use the same capability status vocabulary as the product roadmap.
+- Provider interfaces and data-retention rules must be decided before remote speech integration.
+
+## Deferred decisions
+
+Whether the MVP needs a backend; on-device versus hosted speech; authentication model; any persistence; wake-word approach; hosting provider; and final API contracts. Resolve only when a scoped capability requires them.
