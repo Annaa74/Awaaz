@@ -1,6 +1,8 @@
 # Security and privacy
 
-**Status:** Design requirements; no implementation or security review has been completed.
+**Status:** Policy is documented and the current Android slice applies basic permission gating, local contact/action processing, explicit call confirmation, and no persistent audio storage. No formal security audit, physical-device permission review, or production security sign-off has been completed.
+
+The current product has no backend, account system, API credential, or persistent user database. Android speech recognition may use the device's configured remote recognition provider when on-device recognition is unavailable; the interface discloses this behavior. Do not interpret the local-first boundary as proof that every speech request remains on-device.
 
 ## Requirements
 
