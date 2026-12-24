@@ -51,3 +51,16 @@
 - **Decision:** Build the product site as a static Next.js export at the GitHub Pages project path `/Awaaz`.
 - **Reason:** Current site needs no server-side runtime, persistence, or backend and can be hosted with low operational overhead.
 - **State:** Local static build and browser checks passed; production deployment is live at [annaa74.github.io/Awaaz](https://annaa74.github.io/Awaaz/).
+
+## 2026-12-24 — Keep wake-word support behind a physical-device feasibility gate
+
+- **Decision:** Keep the current Android product foreground-only and do not add continuous background capture in this validation milestone. Reconsider wake word only after verifying a user-consented Android assistant/hotword route and target-device hardware eligibility, then measuring battery, recognition quality, false activations, and privacy behavior on each supported model.
+- **Reason:** Android's `VoiceInteractionService` path is selected by the user and system-supported, while Sound Trigger hardware is vendor-dependent. Ordinary `SpeechRecognizer` is not intended for continuous recognition; microphone foreground services have while-in-use and background-start restrictions. None of this proves a portable third-party `Hey Awaaz` path on the named devices.
+- **Alternatives:** Add a persistent microphone foreground service or loop ordinary speech recognition. Rejected because no evidence demonstrates acceptable platform support, privacy UX, or power use.
+- **State:** Feasibility documented in `WAKE_WORD_FEASIBILITY.md`; no Awaaz wake-word implementation exists.
+
+## 2026-12-24 — Physical-device and real-speech validation remains open
+
+- **Decision:** Use a repeatable synthetic-contact test protocol and separate transcript accuracy, deterministic parser/contact behavior, user confirmation, and `ACTION_DIAL` handoff measurements. Keep raw audio, real contact data, and identifiers out of shared evidence.
+- **Reason:** A successful build/emulator test cannot establish speech recognition accuracy or OEM behavior on the Nothing Phone (4a) and Galaxy Tab A9 SM-X115.
+- **State:** Test plan, speech evaluation protocol, wake-word feasibility, and device matrix are prepared. At preparation time ADB had no connected device, and no physical observations were collected. Both target devices remain **not tested** until dated evidence is returned.
