@@ -1,6 +1,6 @@
 # Product requirements
 
-**Status:** Proposed; no product behavior implemented.
+**Status:** Product target remains broader than the first implemented slice. A foreground Android speech-to-dialer flow and static product website are implemented in source; Android runtime validation and deployment are pending.
 
 ## User problem
 
@@ -16,6 +16,17 @@ People who prefer speech, Hindi, Hinglish, or other Indian languages should be a
 6. A native Android calling flow is launched. The app reports handoff success only when it can verify it; otherwise it describes the limitation.
 
 The “Hey Awaaz” background wake-word journey is not an assumed MVP capability. Its feasibility and user-visible limitations need a separate decision.
+
+## Implemented slice
+
+- User starts speech recognition from the visible Android screen or types a request.
+- Android requests `hi-IN` recognition and prefers its on-device recognizer where available; the transcript is editable before processing.
+- A deterministic parser recognizes a bounded set of English, Roman Hindi/Hinglish, and Devanagari call phrases.
+- Contacts are queried locally after permission. Missing or ambiguous matches are surfaced without opening the dialer.
+- The user confirms the selected contact; Awaaz opens `ACTION_DIAL`. The person still places the call in the system dialer.
+- Generic status/error speech is optional and currently depends on an installed offline English TTS voice; visible status remains available.
+
+This slice has source tests, but Android builds and emulator/device behavior remain unverified until CI or a supported local Android environment runs it.
 
 ## MVP requirements
 

@@ -1,9 +1,13 @@
 # Deployment strategy
 
-**Status:** Proposed evaluation; no environments or deployments exist.
+**Status:** Production branch policy is configured. GitHub Actions CI and static-site deployment definitions are prepared on an operations branch; they are not yet present on `main`, and no successful production deployment has been verified yet.
 
-Keep website, Android, and any backend independently buildable and releasable. Start with local development; add staging and production only when there is an implemented service to operate. Prefer managed, affordable hosting with TLS, access controls, secret management, logs/metrics, backups for justified persistent data, and a tested rollback path.
+`main` is the production branch. Changes reach it through pull requests after required CI passes. The production website is a static export hosted on GitHub Pages, deployed by GitHub Actions after a successful push to `main`. The repository site URL is expected to be `https://annaa74.github.io/Awaaz/`; verify the actual Pages URL and first deployment before advertising it.
 
-Before selecting a host, compare regional availability, data location, build/deploy workflow, cost at low usage, observability, secret rotation, backup restore, and exit/migration cost. Do not add Kubernetes or a database without a demonstrated need. Document actual spend and operator responsibilities after a deployment candidate is selected.
+Website, Android, and any future backend remain independently buildable and releasable. The website contains no backend secrets and needs no runtime service. There is no backend or persistent user data to deploy. Prefer managed, affordable hosting with TLS, access controls, secret management, logs/metrics, backups for justified persistent data, and a tested rollback path.
 
-No repository, CI pipeline, cloud account, environment variable, or deploy target has been configured.
+The website workflow builds from `website/` with a repository base path, uploads the static artifact, and deploys with the GitHub Pages environment. CI validates website lint, types, and production build; Android CI runs unit tests, lint, and debug assembly when its project exists. Dependabot proposes dependency and workflow-action updates.
+
+Rollback is performed by reverting the bad change through a pull request to `main`, after which Pages redeploys the restored artifact. Do not add Kubernetes or a database without a demonstrated need. Review Actions run results and the Pages deployment URL after the first production deployment.
+
+GitHub Pages must be enabled with GitHub Actions as its source. The main branch ruleset must require a pull request and the `validate` status check while preventing deletion and force pushes. No backend cloud account, secret, or runtime environment is required for the static website.

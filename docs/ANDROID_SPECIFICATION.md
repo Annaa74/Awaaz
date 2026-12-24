@@ -1,19 +1,20 @@
 # Android specification
 
-**Status:** Planned; no Android project or device validation exists.
+**Status:** Initial foreground call flow is implemented under `android/`. It has not yet been compiled or exercised on an emulator or physical device; automated tests are present and awaiting the first CI run.
 
-## Initial implementation sequence
+## Implemented foundation
 
-1. Compose assistant interface and explicit session states.
-2. Runtime microphone permission and rationale; contacts permission only when needed.
-3. Foreground audio session lifecycle with interruption, cancellation, and cleanup.
-4. Speech recognition adapter, initially capable of using a user-visible foreground session.
-5. Bounded call-intent interpretation, deterministic where possible.
-6. Local contact matching with ambiguity handling.
-7. Confirmation and cancellation.
-8. Supported native dialer/call intent, selected after policy and permission review.
-9. TTS with text fallback and accurate action-result state.
-10. Error recovery and privacy controls.
+- Compose screen with explicit assistant session states and typed request fallback.
+- Microphone permission requested only after the user starts voice input; Contacts permission requested only for a parsed call request.
+- User-visible `SpeechRecognizer` lifecycle, cancellation on screen stop, and transcript review before intent processing. Recognition requests `hi-IN` and prefers on-device recognition when Android reports it available.
+- Bounded deterministic parser for supported English, Roman Hindi/Hinglish, and Devanagari call phrases.
+- Local Contacts lookup with no-match, one-match, and multiple-match states.
+- Explicit user confirmation before opening `ACTION_DIAL`; the app does not request direct-call permission and never claims the call was placed.
+- Error messages for unsupported requests, permission denial, missing contacts, unavailable recognizer, and unavailable dialer.
+- Optional generic status announcements only when an offline English voice exists; personal contact details are not passed to TTS. Visible text remains the fallback.
+- No audio recording persistence, backend, Sarvam integration, wake word, or background microphone service.
+
+The implementation and current device limitations are described in [`android/README.md`](../android/README.md). Typed parser/session unit tests and Compose UI tests exist; execution is pending a usable JDK/SDK environment or the first hosted CI run.
 
 ## Platform investigation gate
 
@@ -21,4 +22,4 @@ Before wake-word work, verify current Android documentation and target API behav
 
 ## Acceptance and validation
 
-Use the PRD scenarios for zero/one/multiple contact matches, denial, cancellation, interruption, offline/provider failure, and unavailable TTS. Physical-device testing is required before claiming device support. Current host has no detected Java runtime, Android SDK tools, or `adb`; setup is outstanding.
+Current automated cases cover parser inputs, session transitions, initial screen/privacy disclosure, unsupported typed commands, and a supported call intent with no contact match. Instrumentation does not fake speech recognition or a successful call. Multi-match selection, permission denial, real speech-provider language behavior, confirmation-to-dialer handoff, lifecycle interruptions, offline behavior, and TTS availability still require emulator/device coverage. Physical-device testing is required before claiming device support. This workstation has no usable Java runtime, Android SDK tools, or `adb`; first hosted CI results are pending.

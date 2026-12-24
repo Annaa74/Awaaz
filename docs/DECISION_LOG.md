@@ -1,21 +1,40 @@
 # Decision log
 
-**Status:** Initial proposals, pending review.
+**Status:** Decisions accepted for the initial implementation; runtime and production validation remain open where noted.
 
 ## 2026-12-24 — Begin with a local-first Android boundary
 
-- **Proposal:** Keep contact lookup, action confirmation, and native device action on Android; make backend and persistence conditional on a demonstrated need.
+- **Decision:** Keep contact lookup, action confirmation, and native device action on Android; add backend and persistence only for a demonstrated need.
 - **Reason:** Reduces unnecessary data transfer, latency, service cost, and security exposure.
 - **Alternatives:** Route every request through a backend; rejected for the initial target because local capabilities can handle key steps.
-- **State:** Proposed; validate against speech and platform constraints.
+- **State:** Implemented for the current local call flow. Revisit if a required remote capability is selected.
 
 ## 2026-12-24 — Treat wake-word operation as a feasibility gate
 
-- **Proposal:** Start with a user-visible foreground interaction; investigate always-available wake-word support separately.
+- **Decision:** Start with user-visible foreground voice input; treat wake-word and always-available listening as a separate feasibility gate.
 - **Reason:** Background microphone behavior, battery impact, permissions, policy, and OEM differences require current platform verification.
-- **State:** Proposed; official Android documentation and device testing required.
+- **State:** Foreground flow implemented. Wake-word feasibility, policy, battery, and device testing are pending.
 
-## 2026-12-24 — No license or public repository yet
+## 2026-12-24 — Public repository; license still undecided
 
-- **Proposal:** Keep workspace local until contents, licensing, and security review are presented and publication is explicitly approved.
-- **State:** Current; GitHub CLI credentials are invalid, and no remote exists.
+- **Proposal:** Public repository contains only approved Awaaz project materials. Select and review a license before accepting third-party contributions or granting reuse permissions.
+- **State:** Repository `Annaa74/Awaaz` is public. License remains undecided; no reuse rights are granted by the project.
+
+## 2026-12-24 — Use main as production and GitHub Pages for the static website
+
+- **Decision:** `main` is the production branch. Require PR and passing CI before changes land there. Deploy the statically exported website to GitHub Pages from `main` with GitHub Actions.
+- **Reason:** The website is informational and interactive but does not require server-side runtime features. Static hosting avoids an unnecessary backend and keeps initial operating cost low. Android artifacts remain independently built and released.
+- **Trade-offs:** Next.js server-only features are unavailable in the static export; repository base path must be configured. A custom domain and app distribution are not yet set up.
+- **State:** Main branch PR ruleset is configured. CI and Pages workflow files are prepared on `ops/deployment-pipeline`; they still require merge and hosted run. Pages source and first deployment remain unverified.
+
+## 2026-12-24 — Call handoff uses ACTION_DIAL
+
+- **Decision:** Require explicit confirmation, then open Android's dialer with the selected number. Do not use direct-call permission in the initial slice.
+- **Reason:** The user can review or cancel the action in the system dialer; Awaaz cannot mistake handoff for a completed call.
+- **State:** Implemented in source; Android build and runtime verification pending.
+
+## 2026-12-24 — Website is a static export
+
+- **Decision:** Build the product site as a static Next.js export at the GitHub Pages project path `/Awaaz`.
+- **Reason:** Current site needs no server-side runtime, persistence, or backend and can be hosted with low operational overhead.
+- **State:** Local static build and browser checks passed; production deployment pending.
