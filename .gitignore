@@ -13,6 +13,10 @@ out/
 coverage/
 npm-debug.log*
 
+# Playwright transient traces and reports (demo captures are retained)
+evaluation/demo/test-results/
+evaluation/demo/playwright-report/
+
 # Android / Gradle
 .gradle/
 build/
