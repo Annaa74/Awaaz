@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Waveform identity exploration</title>
+  <circle cx="64" cy="64" r="58" fill="#FFF9F1" stroke="#315B68" stroke-width="3"/>
+  <path d="M25 65h13l8-18 13 37 10-28 9 18 8-9h17" fill="none" stroke="#315B68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="103" cy="65" r="4" fill="#F28B45"/>
+</svg>
