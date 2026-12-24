@@ -31,7 +31,7 @@
 
 - **Decision:** `main` is the production branch. Require PR and passing CI before changes land there. Deploy the statically exported website to GitHub Pages from `main` with GitHub Actions.
 - **Reason:** The website is informational and interactive but does not require server-side runtime features. Static hosting avoids an unnecessary backend and keeps initial operating cost low. Android artifacts remain independently built and released.
-- **Trade-offs:** Next.js server-only features are unavailable in the static export; repository base path must be configured. A custom domain and app distribution are not yet set up.
+- **Trade-offs:** Next.js server-only features are unavailable in the static export; repository base path must be configured. A custom domain and Android app distribution are not yet set up.
 - **State:** Public repository and protected `main` are active. Pull requests require CI, and the static website deploy workflow has completed successfully. The live site is available at [annaa74.github.io/Awaaz](https://annaa74.github.io/Awaaz/). Android app distribution is not configured.
 
 ## 2026-12-24 — Call handoff uses ACTION_DIAL
