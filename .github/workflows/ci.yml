@@ -32,18 +32,19 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           changed() {
             path="$1"
             exists="$2"
             if [ "$exists" != true ]; then
               echo false
-            elif [ "$EVENT_NAME" != pull_request ]; then
-              echo true
-            elif git diff --name-only "$PR_BASE_SHA"...HEAD | grep -q "^$path/"; then
-              echo true
+            elif [ "$EVENT_NAME" = pull_request ]; then
+              if git diff --name-only "$PR_BASE_SHA"...HEAD | grep -q "^$path/"; then echo true; else echo false; fi
+            elif [ "$EVENT_NAME" = push ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]; then
+              if git diff --name-only "$BEFORE_SHA"...HEAD | grep -q "^$path/"; then echo true; else echo false; fi
             else
-              echo false
+              echo true
             fi
           }
           website_exists=false
