@@ -45,6 +45,7 @@ import com.awaaz.assistant.platform.AndroidContactResolver
 import com.awaaz.assistant.platform.AndroidDialerCallAction
 import com.awaaz.assistant.platform.AndroidSpeechRecognitionClient
 import com.awaaz.assistant.platform.AndroidTtsSpeaker
+import com.awaaz.assistant.ui.theme.AwaazTheme
 
 class MainActivity : ComponentActivity() {
     private var stopRecognition: (() -> Unit)? = null
@@ -121,7 +122,7 @@ private fun AwaazApp(onRecognitionStopBound: ((() -> Unit) -> Unit)) {
         }
     }
 
-    MaterialTheme {
+    AwaazTheme {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(
                 modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -217,7 +218,7 @@ private fun AwaazApp(onRecognitionStopBound: ((() -> Unit) -> Unit)) {
                     else -> Unit
                 }
                 Spacer(Modifier.height(4.dp))
-                Text("No wake word or spoken response is implemented. Voice input is started only by you in this foreground screen.", style = MaterialTheme.typography.bodySmall)
+                Text("No wake word is implemented. Voice input starts only when you tap this button while the app is open.", style = MaterialTheme.typography.bodySmall)
             }
         }
     }

@@ -27,7 +27,7 @@ class AwaazUiTest {
             .assertIsDisplayed()
         compose.onNodeWithText("On-device recognition is preferred when available; otherwise the Android provider may process audio remotely.", substring = true)
             .assertIsDisplayed()
-        compose.onNodeWithText("No wake word or spoken response is implemented. Voice input is started only by you in this foreground screen.")
+        compose.onNodeWithText("No wake word is implemented. Voice input starts only when you tap this button while the app is open.")
             .assertExists()
     }
 

@@ -114,6 +114,10 @@ jobs:
 
       - name: Run Android UI tests on an emulator
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        env:
+          # GitHub's hosted Linux runner may expose no KVM acceleration. Newer
+          # emulator builds require this opt-in to fall back to QEMU TCG.
+          ANDROID_I_WANT_MY_TCG: yes
         with:
           api-level: 35
           target: google_apis
