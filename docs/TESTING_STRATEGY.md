@@ -1,6 +1,6 @@
 # Testing strategy
 
-**Status:** Website lint, typecheck, static build, and Playwright/axe checks pass in the hosted workflow. Android unit tests, lint, and debug APK assembly pass locally and in CI. Android Compose instrumentation is being rerun in a hosted emulator; physical-device and speech tests have not been performed.
+**Status:** Website lint, typecheck, static build, and Playwright/axe checks pass in the hosted workflow. Android unit tests, lint, debug APK assembly, and three Compose UI tests pass in hosted CI on an API 35 software emulator. Physical-device and speech tests have not been performed.
 
 ## Website
 

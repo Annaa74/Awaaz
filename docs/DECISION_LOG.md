@@ -38,13 +38,13 @@
 
 - **Decision:** Require explicit confirmation, then open Android's dialer with the selected number. Do not use direct-call permission in the initial slice.
 - **Reason:** The user can review or cancel the action in the system dialer; Awaaz cannot mistake handoff for a completed call.
-- **State:** Implemented in the Android foreground flow. Local unit tests, lint, and debug APK assembly pass; hosted emulator UI validation is in progress. Physical-device testing remains pending.
+- **State:** Implemented in the Android foreground flow. Local unit tests, lint, debug APK assembly, and three hosted API 35 emulator UI tests pass. Physical-device testing remains pending.
 
 ## 2026-12-24 — Pin Android build tooling to a released plugin
 
 - **Decision:** Use Android Gradle Plugin 9.5.0 with Gradle 9.6.0 for the Android foundation.
 - **Reason:** The initially pinned AGP 9.6.0 could not be resolved from the configured plugin repositories. AGP 9.5.0 is a released version and the local build completed with it.
-- **State:** Local unit tests, lint, and debug APK assembly pass. Hosted emulator validation is in progress; physical-device validation remains pending.
+- **State:** Local unit tests, lint, debug APK assembly, and hosted emulator UI tests pass. Physical-device validation remains pending.
 
 ## 2026-12-24 — Website is a static export
 

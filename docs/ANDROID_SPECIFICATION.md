@@ -1,6 +1,6 @@
 # Android specification
 
-**Status:** Foreground assistant foundation implemented in the Android workstream; hosted emulator UI validation is pending. No physical-device, speech-provider, or wake-word validation has been completed. The app is not release-ready.
+**Status:** Foreground assistant foundation implemented. Hosted API 35 emulator UI tests pass. No physical-device, speech-provider, or wake-word validation has been completed. The app is not release-ready.
 
 ## Implemented foundation
 
@@ -29,7 +29,7 @@ References: [VoiceInteractionService API](https://developer.android.com/referenc
 ## Validation status
 
 - Local: `./gradlew --no-daemon testDebugUnitTest lint assembleDebug` passes with JDK 17 and the configured Android SDK.
-- Hosted CI: unit tests, lint, and debug APK assembly pass. The emulator UI job has booted successfully under software emulation; instrumentation is being rerun after correcting the workflow's module-directory handling.
+- Hosted CI: unit tests, lint, debug APK assembly, and three Compose UI tests pass on an API 35 emulator using software emulation. The workflow captures an idle-screen screenshot before instrumentation; its artifact is retained by GitHub Actions. Speech recognition, contact access, and a successful real dialer handoff are not covered by these UI tests.
 - Physical device: not tested. Permission paths, speech recognition languages/providers, contact edge cases, dialer handoff, interruptions, TTS availability, battery use, and OEM behavior still require validation.
 
 Do not claim the acceptance scenario “Hey Awaaz → call” works end to end. The current supported starting point is a user tapping the foreground voice-input button, reviewing the transcript, processing the call request, and confirming an Android dialer handoff.
