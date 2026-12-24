@@ -29,6 +29,8 @@ The first command passes locally and in hosted CI. Unit tests cover deterministi
 
 Emulator tests do not validate speech-service behavior, provider privacy, wake-word operation, real contact data, or device/OEM characteristics. Physical Android testing is a release gate.
 
+The repeatable two-device runbook, speech scoring protocol, wake-word feasibility assessment, and per-model result table are in [physical-device test plan](PHYSICAL_DEVICE_TEST_PLAN.md), [speech evaluation](SPEECH_EVALUATION.md), [wake-word feasibility](WAKE_WORD_FEASIBILITY.md), and [device compatibility matrix](DEVICE_COMPATIBILITY.md). Their current result is **not run** on both target devices.
+
 ## Remaining validation
 
 - Permission grant, denial, and recovery flows.
