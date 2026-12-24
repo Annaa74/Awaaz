@@ -1,6 +1,6 @@
 # Awaaz Android
 
-**Status: in development; device behavior and compilation are not yet verified.** This is a foreground-only foundation. It does not include a wake word, provider-based speech generation, or direct call placement.
+**Status: in development; local compilation, unit tests, and Android lint have passed.** Emulator and physical-device behavior remain unverified. This is a foreground-only foundation. It does not include a wake word, provider-based speech generation, or direct call placement.
 
 ## What is present
 
@@ -23,7 +23,7 @@ Requires JDK 17 and Android SDK Platform 37. From this directory:
 ./gradlew assembleDebug
 ```
 
-The wrapper pins Gradle 9.6.0. The project pins Android Gradle Plugin 9.5.3, Kotlin 2.5.0 Compose compiler plugin, Activity Compose 1.13.0, Compose BOM 2026.09.00, and AndroidX Test Rules 1.7.0. These versions were selected from official release documentation. CI should provision JDK 17 and Android SDK 37 before running the tasks.
+Verified locally on JDK 17 and Android SDK Platform 37. The wrapper pins Gradle 9.6.0; the project uses Android Gradle Plugin 9.5.0, Kotlin 2.5.0 Compose compiler plugin, Activity Compose 1.13.0, Compose BOM 2026.09.00, and AndroidX Test Rules 1.7.0. Local command `./gradlew --no-daemon testDebugUnitTest lint assembleDebug` passed on 2026-12-24. Instrumentation tests require an emulator or device and have not been run.
 
 Platform references: [SpeechRecognizer](https://developer.android.com/reference/android/speech/SpeechRecognizer), [RecognizerIntent](https://developer.android.com/reference/android/speech/RecognizerIntent), and [TextToSpeech](https://developer.android.com/reference/android/speech/tts/TextToSpeech).
 
@@ -35,4 +35,4 @@ Platform references: [SpeechRecognizer](https://developer.android.com/reference/
 - This app opens the system dialer and cannot report whether a call was placed or completed.
 - The optional offline English voice is native TTS, not Sarvam Bulbul or another external speech-generation integration.
 - No foreground service or background microphone capture is declared.
-- No physical device or build validation has been completed in the current environment. Emulator demo steps are documented under `evaluation/demo/`.
+- No emulator or physical-device validation has been completed in the current environment. Emulator demo steps are documented under `evaluation/demo/`.
