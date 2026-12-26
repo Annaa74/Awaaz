@@ -1,6 +1,6 @@
 # System architecture
 
-**Status:** Static website is deployed on GitHub Pages. Android foreground boundaries are implemented in source; local and hosted builds pass, while emulator instrumentation and device behavior remain under validation. Backend and separate provider integrations are deferred.
+**Status:** Static website is deployed on GitHub Pages. Android foreground boundaries are implemented; hosted API 35 emulator unit/build/lint checks and three Compose UI tests passed. Physical-device, real-speech, and wake-word behavior remain under validation. Backend and separate provider integrations are deferred.
 
 ## Components and responsibilities
 

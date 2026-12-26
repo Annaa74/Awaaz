@@ -20,9 +20,9 @@ Responsive navigation, original wordmark/logo, animated voice orb or waveform, i
 
 1. Plain statement of the product and current status.
 2. “Call Betu” interaction demo showing the proposed flow from wake/listen through Android handoff.
-3. Current capabilities and planned work, labeled accurately.
-4. Product principles and local-versus-cloud explanation.
-5. Architecture and roadmap links.
+3. Call-flow explanation and current implementation status, including verified emulator scope and remaining physical-device validation.
+4. Three clearly labeled illustrative Android UI mockups; never present these as screenshots or live app captures.
+5. Product principles, planned work, and architecture/roadmap links.
 
 The demo must be explicitly illustrative until a real Android capability exists. Do not simulate successful device actions as if they occurred.
 
