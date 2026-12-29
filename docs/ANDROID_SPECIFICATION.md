@@ -29,7 +29,7 @@ References: [VoiceInteractionService API](https://developer.android.com/referenc
 ## Validation status
 
 - Local: `./gradlew --no-daemon testDebugUnitTest lint assembleDebug` passes with JDK 17 and the configured Android SDK.
-- Hosted CI: unit tests, lint, debug APK assembly, and three Compose UI tests passed on an API 35 emulator using software emulation. See the [Android CI run](https://github.com/Annaa74/Awaaz/actions/runs/51619221742).
+- Hosted CI: unit tests, lint, debug APK assembly, and three Compose UI tests passed on an API 35 emulator using software emulation. See the [Android CI run](https://github.com/Annaa74/Awaaz/actions/runs/51619221742). Its attached screenshot is the app launch splash, not an in-app screen. Speech recognition, contact access, and a successful real dialer handoff are not covered by these UI tests.
 - Physical device: not tested. Permission paths, speech recognition languages/providers, contact edge cases, dialer handoff, interruptions, TTS availability, battery use, and OEM behavior still require validation.
 
 Do not claim the acceptance scenario “Hey Awaaz → call” works end to end. The current supported starting point is a user tapping the foreground voice-input button, reviewing the transcript, processing the call request, and confirming an Android dialer handoff.

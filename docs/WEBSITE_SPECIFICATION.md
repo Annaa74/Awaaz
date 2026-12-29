@@ -6,7 +6,7 @@
 
 The site uses Next.js App Router, TypeScript, Tailwind CSS 4, and static export for GitHub Pages at `/Awaaz`. Home, Experience, Features, Languages, Technology, About, and Roadmap routes are present. The Call Betu interaction is illustrative only: it does not access the microphone, contacts, or Android actions. Android implementation status is tracked in [ANDROID_SPECIFICATION.md](ANDROID_SPECIFICATION.md).
 
-Tailwind CSS 4 is configured with the Awaaz warm-white `#FFF9F1`, soft-blue `#8DB6D9`, and orange `#F28B45` tokens, plus darker contrast-safe semantic colors. The interactive concept uses a small shadcn/ui Button primitive and Motion transitions that respect reduced-motion preferences. Playwright checks cover route headings/navigation, the illustrative demo, mobile menu navigation, brand copy, and automated axe-core WCAG 2.1 A/AA rules. These automated checks do not replace manual assistive-technology and device validation. Demo evidence and reproduction steps are kept in `evaluation/demo/`.
+Tailwind CSS 4 is configured with the Awaaz warm-white `#FFF9F1`, soft-blue `#8DB6D9`, and orange `#F28B45` tokens, plus darker contrast-safe semantic colors. The interactive concept uses a small shadcn/ui Button primitive and Motion transitions that respect reduced-motion preferences. Playwright checks cover route headings/navigation, the illustrative demo, the minimal mobile header and CTA, project-status mockups, brand copy, and automated axe-core WCAG 2.1 A/AA rules. These automated checks do not replace manual assistive-technology and device validation. Demo evidence and reproduction steps are kept in `evaluation/demo/`.
 
 ## Purpose and pages
 

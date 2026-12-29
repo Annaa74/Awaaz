@@ -26,7 +26,7 @@ The “Hey Awaaz” background wake-word journey is not an assumed MVP capabilit
 - The user confirms the selected contact; Awaaz opens `ACTION_DIAL`. The person still places the call in the system dialer.
 - Generic status/error speech is optional and currently depends on an installed offline English TTS voice; visible status remains available.
 
-Unit tests, lint, and debug APK assembly pass locally and in hosted CI. Compose instrumentation is being rerun after fixing its workflow invocation. Speech recognition behavior and all physical-device behavior remain unverified.
+Unit tests, lint, debug APK assembly, and three Compose UI tests pass locally/in hosted CI as applicable. The emulator UI tests verify disclosure and deterministic request handling, not live speech recognition, access to real contacts, or dialing a phone number. Speech recognition behavior and all physical-device behavior remain unverified.
 
 ## MVP requirements
 
