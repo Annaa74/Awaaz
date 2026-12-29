@@ -9,7 +9,7 @@ test('captures desktop, mobile, and illustrative interaction @capture', async ({
   await mkdir(captureDir, { recursive: true });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Speak naturally.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('A voice that knows your way.');
   await page.screenshot({ path: resolve(captureDir, 'home-desktop.png'), fullPage: true, animations: 'disabled' });
   for (let stage = 1; stage < 6; stage += 1) {
     await page.getByRole('button', { name: 'Explore next step' }).click();

@@ -1,6 +1,6 @@
 # Product requirements
 
-**Status:** Product target remains broader than the first implemented slice. The seven-route website is live on GitHub Pages. A foreground Android speech-to-dialer foundation is implemented; three hosted emulator UI tests pass, while physical-device and actual speech-to-dialer validation remain open. The product is not release-ready.
+**Status:** Product target remains broader than the first implemented slice. The seven-route website is live on GitHub Pages. A foreground Android speech-to-dialer foundation is implemented; hosted API 35 emulator unit/build/lint checks and three UI tests passed. Physical-device, real-speech, and wake-word validation remain open. The product is not release-ready.
 
 ## User problem
 

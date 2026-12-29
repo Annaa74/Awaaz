@@ -9,6 +9,23 @@
 - **Boundary:** Awaaz uses original copy, marks, and assets. This reference does not imply a Sarvam partnership, affiliation, or endorsement.
 - **Logo status:** Waveform, abstract gateway, and abstract A monogram are explorations. The waveform remains provisional pending owner selection.
 
+## 2026-12-24 — Use a modern, motion-led product interface
+
+- **Decision:** Rebuild the public website with strong editorial hierarchy, rounded product surfaces, an animated voice orb, and interactive state transitions. Keep the implementation light and calm rather than copying any reference brand's proprietary identity.
+- **Reference:** Sarvam AI's public website informed general product-design lessons such as clear capability grouping and a direct path from human value to technical detail.
+- **Boundary:** The Awaaz site retains its own warm-white, blue, and orange palette and does not borrow Sarvam branding or assets.
+
+## 2026-12-25 — Match Fonting's system typography and use the supplied section image
+
+- **Decision:** Use Fonting's system UI font stack throughout Awaaz; its bundled display faces are limited to specimens on that site. Convert the supplied rainbow TIFF to JPEG and use it as the Current status section background, not the footer.
+- **Asset:** `website/public/media/awaaz-footer-background.jpeg`.
+
+## 2026-12-25 — Add an evidence-led project status panel
+
+- **Decision:** Place the current project status in the middle of the homepage and show three illustrative Android UI mockups beside it.
+- **Boundary:** Label the mockups as illustrations, not screenshots. Keep the emulator test scope distinct from unverified physical-device, real-speech, and wake-word behavior.
+- **Evidence:** Hosted API 35 emulator CI passed unit, lint/build, and three Compose UI tests; physical-device and speech validation remain open.
+
 ## 2026-12-24 — Begin with a local-first Android boundary
 
 - **Decision:** Keep contact lookup, action confirmation, and native device action on Android; add backend and persistence only for a demonstrated need.
